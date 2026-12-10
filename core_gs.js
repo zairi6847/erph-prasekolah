@@ -1,141 +1,16 @@
 // ====================================================================
-// e-RPH PRASEKOLAH KPM — PENJANA AI GEMINI (GITHUB MASTER v1.0.4 PRA)
-// Semua paparan Sidebar & semakan versi ditarik terus daripada GitHub.
-// Semua bacaan sel & koordinat mengikut aturan PRASEKOLAH (20 baris/slot).
+// e-RPH PRASEKOLAH KPM — CORE ENGINE (core_gs.js | v1.0.4 PRA)
+// Dihoskan di GitHub (zairi6847/erph-prasekolah) & disajikan oleh Cloudflare.
+// Semua bacaan sel & koordinat mengikut ATURAN PRASEKOLAH (20 baris/slot).
 // ====================================================================
 
-var GITHUB_USER   = "zairi6847";               // Tukar jika guna akaun GitHub lain
-var GITHUB_REPO   = "erph-prasekolah-master";  // Nama repositori GitHub anda
-var GITHUB_BRANCH = "main";                    // Cabang utama (main)
-var PRA_VERSION   = "v1.0.4";
-
+var PRA_VERSION = "v1.0.4";
 var PRA_DAYS = ["AHAD", "ISNIN", "SELASA", "RABU", "KHAMIS", "JUMAAT", "SABTU"];
 var PRA_SLOT_STARTS = [8, 28, 48, 68, 88, 108, 128, 148, 168, 188];
 var PRA_ROWS_PER_SLOT = 20;
 
 // ====================================================================
-// 1. FUNGSI UTAMA MENU, PEMUAT GITHUB & SEGERAK SEMULA
-// ====================================================================
-function onOpen() {
-  var ui = SpreadsheetApp.getUi();
-  ui.createMenu('⭐ eRPHKPM_PRA')
-    .addItem('🚀 Buka Penjana AI e-RPH PRA', 'showDialogStrict')
-    .addSeparator()
-    .addItem('🔄 Segerak Paparan Terkini (GitHub)', 'segerakSemulaGitHub')
-    .addToUi();
-}
-
-function getGithubRawUrl_(filename, bustCache) {
-  var base = "https://raw.githubusercontent.com/" + GITHUB_USER + "/" + GITHUB_REPO + "/" + GITHUB_BRANCH + "/" + filename;
-  return bustCache ? (base + "?t=" + Date.now()) : base;
-}
-
-function fetchGithubFile_(filename, bustCache) {
-  var url = getGithubRawUrl_(filename, bustCache);
-  var options = { muteHttpExceptions: true };
-
-  // Sokongan automatik jika repositori GitHub ditetapkan sebagai Private:
-  // Simpan Personal Access Token di Project Settings > Script Properties > GITHUB_TOKEN
-  var token = PropertiesService.getScriptProperties().getProperty("GITHUB_TOKEN");
-  if (token && token.trim() !== "") {
-    options.headers = { "Authorization": "token " + token.trim() };
-  }
-
-  var resp = UrlFetchApp.fetch(url, options);
-  if (resp.getResponseCode() !== 200) {
-    throw new Error("Gagal memuat turun " + filename + " dari GitHub (Kod " + resp.getResponseCode() + "). Pastikan repo Public atau GITHUB_TOKEN ditetapkan.");
-  }
-  return resp.getContentText();
-}
-
-function showDialogStrict() {
-  var cache = CacheService.getScriptCache();
-  var htmlContent = cache.get("PRA_SIDEBAR_HTML");
-
-  if (!htmlContent) {
-    try {
-      htmlContent = fetchGithubFile_("sidebar.html", false);
-      // Simpan dalam cache 6 jam (21600 saat) supaya pembukaan seterusnya sangat laju
-      if (htmlContent && htmlContent.length < 95000) {
-        cache.put("PRA_SIDEBAR_HTML", htmlContent, 21600);
-      }
-    } catch (err) {
-      // Sandaran jika tiada sambungan GitHub atau fail tempatan wujud
-      try {
-        var fallbackHtml = HtmlService.createHtmlOutputFromFile('dialogPromptStrict')
-          .setTitle('Penjana AI e-RPH PRA')
-          .setWidth(320);
-        SpreadsheetApp.getUi().showSidebar(fallbackHtml);
-        return;
-      } catch (e2) {
-        SpreadsheetApp.getUi().alert("❌ Ralat Muatan GitHub:\n" + err.message);
-        return;
-      }
-    }
-  }
-
-  var output = HtmlService.createHtmlOutput(htmlContent)
-    .setTitle('Penjana AI e-RPH PRA')
-    .setWidth(320);
-  SpreadsheetApp.getUi().showSidebar(output);
-}
-
-function segerakSemulaGitHub() {
-  var cache = CacheService.getScriptCache();
-  cache.remove("PRA_SIDEBAR_HTML");
-  cache.remove("PRA_VERSION_JSON");
-
-  var freshHtml = fetchGithubFile_("sidebar.html", true);
-  if (freshHtml && freshHtml.length < 95000) {
-    cache.put("PRA_SIDEBAR_HTML", freshHtml, 21600);
-  }
-  var verInfo = semakVersiSistem(true);
-
-  var output = HtmlService.createHtmlOutput(freshHtml)
-    .setTitle('Penjana AI e-RPH PRA')
-    .setWidth(320);
-  SpreadsheetApp.getUi().showSidebar(output);
-  return "✅ Segerak GitHub berjaya! Versi Master: " + verInfo.masterVersion;
-}
-
-function semakVersiSistem(forceRefresh) {
-  var cache = CacheService.getScriptCache();
-  var cached = !forceRefresh ? cache.get("PRA_VERSION_JSON") : null;
-  var meta = null;
-
-  if (cached) {
-    try { meta = JSON.parse(cached); } catch (e) {}
-  }
-
-  if (!meta) {
-    try {
-      var raw = fetchGithubFile_("version.json", true);
-      meta = JSON.parse(raw);
-      cache.put("PRA_VERSION_JSON", raw, 3600);
-    } catch (e) {
-      meta = { version: PRA_VERSION, notes: "Mod luar talian / ralat capaian GitHub." };
-    }
-  }
-
-  var masterVer = (meta && meta.version) ? meta.version : PRA_VERSION;
-  return {
-    localVersion: PRA_VERSION,
-    masterVersion: masterVer,
-    isLatest: PRA_VERSION === masterVer,
-    notes: (meta && meta.notes) ? meta.notes : "",
-    portal: (meta && meta.portal_url) ? meta.portal_url : "https://bit.ly/siteerphkpm",
-    video1: (meta && meta.video1_url) ? meta.video1_url : "https://youtu.be/DeYjEHWWnAg",
-    video2: (meta && meta.video2_url) ? meta.video2_url : "https://youtu.be/u51ixWLp6Qg"
-  };
-}
-
-function getPortalLinks() {
-  var v = semakVersiSistem(false);
-  return { portal: v.portal, video1: v.video1, video2: v.video2 };
-}
-
-// ====================================================================
-// 2. IMBAS RPH PRASEKOLAH (SEMAK B12:I16 KESELURUHAN TAB 7 HARI)
+// 1. IMBAS RPH PRASEKOLAH (SEMAK B12:I16 KESELURUHAN TAB 7 HARI)
 // ====================================================================
 function scanRPH() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -194,7 +69,7 @@ function scanRPH() {
 }
 
 // ====================================================================
-// 3. JANA ARAHAN GEMINI (IKUT PILIHAN RPH & ATURAN PRASEKOLAH SAHAJA)
+// 2. JANA ARAHAN GEMINI (IKUT PILIHAN RPH & ATURAN PRASEKOLAH SAHAJA)
 // ====================================================================
 function generatePromptsStrict(bilObjektif, notaTambahan, selectedIds) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -297,7 +172,7 @@ arahanStrict + "\n" +
 }
 
 // ====================================================================
-// 4. IMPORT HASIL GEMINI KE TAB HARIAN PRASEKOLAH
+// 3. IMPORT HASIL GEMINI KE TAB HARIAN PRASEKOLAH
 // ====================================================================
 function importRPHStrict(content) {
   if (!content || typeof content !== "string" || content.trim() === "") {
@@ -333,6 +208,7 @@ function importRPHStrict(content) {
     var slotIndex = rphNum - 1;
     if (slotIndex < 0 || slotIndex > 9) continue;
 
+    // Koordinat PRA: Baris 18 (Objektif B18:K18) & Baris 22 (Aktiviti B22)
     var rowObj = 18 + (slotIndex * 20);
     var rowAct = 22 + (slotIndex * 20);
     var objRange = sheet.getRange(rowObj, 2, 1, 10);
@@ -386,7 +262,7 @@ function parseRPHStrict(text) {
 }
 
 // ====================================================================
-// 5. ALATAN PRASEKOLAH (PADAM, KUMP A/B, PAPAR BARIS, JAJARAN, BAIK PULIH)
+// 4. ALATAN PRASEKOLAH (PADAM, KUMP A/B, PAPAR BARIS, JAJARAN, BAIK PULIH)
 // ====================================================================
 function padamRPHTerpilih(selectedIds, jenisPadam) {
   if (!selectedIds || selectedIds.length === 0) throw new Error("Sila tandakan sekurang-kurangnya satu RPH untuk dipadam.");
@@ -570,7 +446,7 @@ function AutoBaikiAllRPH_Fixed() {
 }
 
 // ====================================================================
-// 6. HANTAR e-RPH, SALINAN MINGGU BAHARU & ANALISA CLASSROOM
+// 5. HANTAR e-RPH, SALINAN MINGGU BAHARU & ANALISA CLASSROOM
 // ====================================================================
 function binaSalinanMingguBaharu(namaBaharu, kosongkanIsi) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -683,7 +559,7 @@ function hantarERPHKeClassroom(courseWorkId) {
 }
 
 // ====================================================================
-// 7. CETAK PDF PRASEKOLAH
+// 6. CETAK PDF PRASEKOLAH
 // ====================================================================
 function janaCetakanPDF(selectedIds) {
   if (!selectedIds || selectedIds.length === 0) throw new Error("Sila tandakan RPH yang ingin dicetak terlebih dahulu.");
@@ -743,3 +619,27 @@ function janaCetakanPDF(selectedIds) {
   tempFile.setTrashed(true);
   return failPDFBaru.getUrl();
 }
+
+// ====================================================================
+// EKSPORT UNTUK PEMUAT JARAK JAUH CLOUDFLARE (new Function / eval)
+// ====================================================================
+var PRA_CORE = {
+  version: PRA_VERSION,
+  scanRPH: scanRPH,
+  generatePromptsStrict: generatePromptsStrict,
+  importRPHStrict: importRPHStrict,
+  padamRPHTerpilih: padamRPHTerpilih,
+  autoKesanDanHideHarian: autoKesanDanHideHarian,
+  paparSemua7Hari: paparSemua7Hari,
+  setJajaranTulisanPra: setJajaranTulisanPra,
+  generateKumpA: generateKumpA,
+  generateKumpB: generateKumpB,
+  urusBaris: urusBaris,
+  AutoBaikiAllRPH_Fixed: AutoBaikiAllRPH_Fixed,
+  binaSalinanMingguBaharu: binaSalinanMingguBaharu,
+  getAnalisaPenghantaran: getAnalisaPenghantaran,
+  getSenaraiKursusClassroom: getSenaraiKursusClassroom,
+  simpanTetapanClassroom: simpanTetapanClassroom,
+  hantarERPHKeClassroom: hantarERPHKeClassroom,
+  janaCetakanPDF: janaCetakanPDF
+};

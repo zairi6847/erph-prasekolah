@@ -1,4 +1,6 @@
 {
+  // Konfigurasi Cloudflare untuk repositori zairi6847/erph-prasekolah
+  // Menghoskan core_gs.js, ui_sidebar.html & version.json secara terus (RM0)
   "name": "erph-prasekolah",
   "compatibility_date": "2026-12-10",
   "assets": {

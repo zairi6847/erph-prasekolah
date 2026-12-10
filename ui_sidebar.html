@@ -887,15 +887,15 @@
     }
 
     function segerakSemula() {
-      showToast('🔄 Menyegerak paparan & versi terbaharu dari GitHub...');
+      showToast('🔄 Menyegerak kod & paparan terkini dari Cloudflare...');
       google.script.run
         .withSuccessHandler(function(msg) {
-          showToast(msg || '✅ Segerak GitHub berjaya!');
+          showToast(msg || '✅ Segerak Cloudflare berjaya!');
         })
         .withFailureHandler(function(e) {
-          showToast('Ralat segerak GitHub: ' + e.message, true);
+          showToast('Ralat segerak Cloudflare: ' + e.message, true);
         })
-        .segerakSemulaGitHub();
+        .segerakSemulaCloudflare();
     }
 
     // ---- TAB 3: ALATAN PRA ----

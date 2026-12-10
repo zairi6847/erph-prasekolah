@@ -1,891 +1,978 @@
 <!DOCTYPE html>
-<html>
+<html lang="ms">
 <head>
-  <base target="_top">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
     :root {
-      --primary: #1877f2;
-      --primary-hover: #1362ca;
-      --bg-color: #f0f2f5;
-      --card-bg: #ffffff;
-      --text-main: #1c1e21;
-      --text-sub: #65676b;
-      --border-color: #e4e6eb;
-      --green: #2e7d32;
-      --green-hover: #236327;
-      --red: #d32f2f;
-      --orange: #f57c00;
-      --purple: #8b5cf6;
-      --purple-dark: #6d28d9;
-      --purple-light: #f3e8ff;
-      --purple-border: #d8b4fe;
+      --blue: #1a73e8;
+      --blue-dark: #1557b0;
+      --blue-soft: #eef4ff;
+      --green: #169c52;
+      --green-dark: #128043;
+      --green-soft: #e9f9ef;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fff8e6;
+      --purple: #6d28d9;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
     }
 
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background-color: var(--bg-color); margin: 0; padding: 0; color: var(--text-main); font-size: 12px; }
-
-    .header-banner {
-      background: linear-gradient(135deg, #1877f2 0%, #6d28d9 100%);
-      color: white; text-align: center; padding: 11px 8px; font-weight: 700;
-      font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1.4;
+      padding: 6px;
     }
-    .header-sub { font-size: 10px; font-weight: 500; opacity: 0.92; margin-top: 2px; text-transform: none; }
 
-    .nav-tabs { display: flex; background: #ffffff; border-bottom: 1px solid var(--border-color); }
-    .tab-item {
-      flex: 1; text-align: center; padding: 8px 4px; cursor: pointer; color: var(--text-sub);
-      font-weight: 600; font-size: 11px; border-bottom: 3px solid transparent; transition: all 0.2s;
+    .app-wrap {
+      background: var(--bg);
+      border-radius: 14px;
+      overflow: hidden;
     }
-    .tab-item.active { color: var(--primary); border-bottom: 3px solid var(--primary); background: #f0f4ff; }
-    .tab-icon { font-size: 15px; display: block; margin-bottom: 2px; }
 
-    .container { padding: 10px; }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
+    /* Header Biru (Sama seperti Aliran Perdana) */
+    .header {
+      background: linear-gradient(135deg, #1a73e8, #1565c0);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 12px 12px 0 0;
+    }
+    .header-left { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+    .ver-pill {
+      background: rgba(255,255,255,0.22);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
 
+    /* 4 Tab Navigasi */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 4px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2.5px solid transparent;
+      transition: 0.15s;
+    }
+    .tab-btn svg { width: 16px; height: 16px; }
+    .tab-btn.active {
+      color: var(--blue);
+      background: #f8fbff;
+      border-bottom-color: var(--blue);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Kad */
     .card {
-      background: var(--card-bg); border-radius: 10px; padding: 11px; margin-bottom: 10px;
-      border: 1px solid var(--border-color); box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
     }
     .card-title {
-      font-weight: 700; color: var(--primary); display: flex; align-items: center;
-      gap: 6px; margin-bottom: 9px; font-size: 11.5px; text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.2px;
+      color: #0f172a;
     }
+    .card-tools { display: flex; align-items: center; gap: 5px; }
 
-    .tema-box {
-      background: #f5f3ff; border: 1px solid var(--purple-border);
-      border-radius: 8px; padding: 8px; margin-bottom: 8px;
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid #bbf7d0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
     }
-    .tema-box label { display: block; font-size: 11px; font-weight: 700; color: var(--purple-dark); margin-bottom: 4px; }
-    .tema-box input {
-      width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid #cbd5e1;
-      font-size: 11px; background: #fff;
+    .icon-btn {
+      width: 26px; height: 26px;
+      border-radius: 7px;
+      border: 1px solid #bbf7d0;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
     }
+    .icon-btn.amber {
+      border-color: #fde68a;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .icon-btn:hover { filter: brightness(0.95); }
 
-    .stat-box {
-      background: #f8f9fa; border: 1px solid var(--border-color); border-radius: 6px;
-      padding: 6px 10px; text-align: center; display: flex; justify-content: space-around;
-      align-items: center; font-weight: 600; margin-bottom: 8px; color: var(--text-sub);
+    /* Butang */
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+    .btn {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s;
     }
-    .stat-val { color: var(--primary); font-weight: 700; }
-    .stat-val-green { color: var(--green); font-weight: 700; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: var(--blue-dark); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-dark); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #b91c1c; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-purple:hover { background: #5b21b6; }
 
-    .btn-group { display: flex; gap: 6px; margin-bottom: 8px; }
-    .btn-action {
-      flex: 1; padding: 5px 8px; border-radius: 15px; border: 1px solid var(--border-color);
-      background: white; font-size: 11px; font-weight: 600; cursor: pointer; text-align: center;
-    }
-    .btn-outline-blue { border-color: var(--primary); color: var(--primary); }
-    .btn-outline-red { border-color: var(--red); color: var(--red); }
-    .btn-outline-green { border-color: var(--green); color: var(--green); max-width: 38px; }
+    .btn-soft-blue { background: var(--blue-soft); color: var(--blue); border-color: #bfdbfe; }
+    .btn-soft-red { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+    .btn-soft-slate { background: #f8fafc; color: #334155; border-color: #cbd5e1; }
+    .btn-soft-amber { background: var(--amber-soft); color: #b45309; border-color: #fde68a; }
+    .btn-soft-green { background: var(--green-soft); color: var(--green-dark); border-color: #bbf7d0; }
 
-    .item-list {
-      max-height: 145px; overflow-y: auto; border: 1px solid var(--border-color);
-      padding: 6px 8px; border-radius: 6px; background: #fafafa;
+    /* Senarai Imbasan RPH */
+    .rph-list-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      max-height: 175px;
+      overflow-y: auto;
+      background: #fcfdff;
     }
-    .day-label { color: var(--red); font-weight: 700; margin-top: 6px; margin-bottom: 2px; font-size: 11px; }
-    .day-label:first-child { margin-top: 0; }
-    .checkbox-item { display: flex; align-items: center; gap: 5px; padding: 3px 0; font-size: 11px; cursor: pointer; }
-    .slot-badge {
-      background: #e0e7ff; color: #3730a3; font-size: 9px; font-weight: 700;
-      padding: 1px 5px; border-radius: 4px; white-space: nowrap;
+    .day-group-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+      margin: 6px 0 5px;
+      letter-spacing: 0.4px;
     }
+    .day-group-title:first-child { margin-top: 0; }
+    .rph-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 4px 0;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .rph-item input[type="checkbox"] {
+      margin-top: 2px;
+      width: 14px; height: 14px;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+    }
+    .empty-msg { font-size: 11.5px; color: var(--muted); text-align: center; padding: 14px 6px; }
 
-    .segment-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .segment-label { font-weight: 600; color: #444; font-size: 11px; }
-    .segment-options { display: flex; background: #e4e6eb; padding: 2px; border-radius: 6px; gap: 2px; }
-    .segment-btn {
-      padding: 4px 12px; border: none; background: transparent; border-radius: 4px;
-      cursor: pointer; font-weight: 700; font-size: 11px; color: var(--text-sub);
+    /* Segmented Obj 1 2 3 */
+    .obj-group { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .obj-btn {
+      width: 24px; height: 24px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 11.5px;
+      cursor: pointer;
     }
-    .segment-btn.active { background: var(--primary); color: white; }
+    .obj-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
-    .btn-main {
-      width: 100%; padding: 9px; background: var(--primary); color: white; border: none;
-      border-radius: 6px; font-weight: 700; cursor: pointer; display: flex; align-items: center;
-      justify-content: center; gap: 6px; font-size: 11.5px; margin-bottom: 6px;
+    /* Switch Toggle */
+    .switch-row {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #fafcff;
     }
-    .btn-main:hover { background: var(--primary-hover); }
-    .btn-import { background: var(--green); }
-    .btn-import:hover { background: var(--green-hover); }
-    .btn-danger { background: var(--red); }
-    .btn-warning { background: var(--orange); }
-
-    .btn-purple-solid {
-      background: var(--purple); color: #fff; border: none; border-radius: 10px;
-      padding: 9px; font-weight: 700; font-size: 11px; cursor: pointer; flex: 1;
-    }
-    .btn-purple-light {
-      background: var(--purple-light); color: var(--purple-dark); border: 1px solid var(--purple-border);
-      border-radius: 10px; padding: 9px; font-weight: 700; font-size: 11px; cursor: pointer; flex: 1;
-    }
-
-    .btn-info-purple {
-      background: #f3e8ff; color: #6b21a8; border: 1.5px solid #d8b4fe; border-radius: 10px;
-      padding: 8px 10px; font-weight: 700; font-size: 11px; cursor: pointer; width: 100%; margin-bottom: 8px;
-    }
-    .btn-info-dark-purple {
-      background: #581c87; color: #fff; border: none; border-radius: 10px;
-      padding: 9px 10px; font-weight: 700; font-size: 11px; cursor: pointer; width: 100%; margin-bottom: 10px;
-    }
-    .sub-card-gc { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
-    .form-group-gc { margin-bottom: 8px; }
-    .form-group-gc label { font-weight: 700; font-size: 11px; color: #374151; display: block; margin-bottom: 4px; }
-    .form-group-gc select { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid #d1d5db; font-size: 11px; }
-    .btn-green-gc {
-      background: #2e7d32; color: white; border: none; border-radius: 8px; padding: 8px 10px;
-      font-weight: 700; font-size: 11px; width: 100%; cursor: pointer; margin-top: 4px;
-    }
-    .info-footer { text-align: center; font-size: 10px; color: #6b7280; margin-top: 10px; line-height: 1.4; }
-
-    .toggle-container {
-      display: flex; align-items: center; justify-content: space-between;
-      background: #e8f0fe; padding: 8px 10px; border-radius: 8px; margin-top: 8px;
-    }
-    .toggle-label { color: var(--primary); font-weight: 600; font-size: 11px; }
-    .switch { position: relative; display: inline-block; width: 36px; height: 20px; }
+    .switch { position: relative; display: inline-block; width: 34px; height: 19px; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .3s; border-radius: 20px; }
-    .slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
-    input:checked + .slider { background-color: var(--primary); }
-    input:checked + .slider:before { transform: translateX(16px); }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background-color: #cbd5e1; border-radius: 999px; transition: 0.2s;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 15px; width: 15px; left: 2px; bottom: 2px;
+      background: #fff; border-radius: 50%; transition: 0.2s;
+    }
+    input:checked + .slider { background-color: var(--blue); }
+    input:checked + .slider:before { transform: translateX(15px); }
 
-    textarea {
-      width: 100%; height: 65px; border: 1px solid var(--border-color); border-radius: 6px;
-      padding: 6px; resize: vertical; font-size: 11px; margin-bottom: 8px;
+    /* Input, Select & Textarea */
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 9px;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text);
+      background: #fff;
+      margin-bottom: 8px;
     }
-    #statusMsg { font-size: 11px; text-align: center; color: var(--text-sub); margin-top: 6px; font-style: italic; }
+    .textarea { min-height: 68px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--blue); }
 
-    .modal-overlay {
-      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center; z-index: 9999;
+    /* Analisa Penghantaran */
+    .progress-bar { height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin: 7px 0 9px; }
+    .progress-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.3s; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 4px;
+      text-align: center;
+      background: #fff;
     }
-    .modal-card {
-      background: #ffffff; padding: 20px 16px; border-radius: 20px; width: 84%; max-width: 270px;
-      text-align: center; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    .stat-lbl { font-size: 9.5px; font-weight: 700; color: var(--muted); }
+    .stat-val { font-size: 15px; font-weight: 800; margin-top: 1px; }
+    .warn-pill {
+      background: #fef9c3; color: #854d0e; font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; text-align: center; margin-bottom: 8px;
     }
-    .modal-icon { font-size: 40px; margin-bottom: 6px; }
-    .modal-title { font-size: 15px; font-weight: bold; color: #222; margin-bottom: 6px; }
-    .modal-sub1 { font-size: 12.5px; font-weight: bold; color: #111; margin-bottom: 6px; }
-    .modal-sub2 { font-size: 11.5px; color: #444; margin-bottom: 14px; line-height: 1.45; }
-    .modal-btn-group { display: flex; gap: 8px; justify-content: center; }
-    .btn-buka-ai { background: #0f9d58; color: #fff; border: none; padding: 9px 12px; border-radius: 10px; font-size: 11.5px; font-weight: bold; cursor: pointer; flex: 1.2; }
-    .btn-tutup-modal { background: #f1f3f4; color: #333; border: none; padding: 9px 12px; border-radius: 10px; font-size: 11.5px; font-weight: bold; cursor: pointer; flex: 1; }
+    .chip-box { border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: #fafcff; }
+    .week-chip {
+      display: inline-block; padding: 3px 8px; border-radius: 6px; margin: 3px 4px 0 0;
+      background: var(--amber-soft); border: 1px solid #fcd34d; color: #b45309;
+      font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .week-chip.selected { background: var(--blue); color: #fff; border-color: var(--blue); }
 
-    .loader-spinner {
-      border: 5px solid rgba(255, 255, 255, 0.3); border-top: 5px solid #ffffff;
-      border-radius: 50%; width: 46px; height: 46px; animation: spin 1s linear infinite; margin: 0 auto;
+    .ver-row {
+      display: flex; justify-content: space-between; font-size: 11.5px;
+      border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; margin-bottom: 8px; background: #fafcff;
     }
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    .loading-text { color: #ffffff; font-weight: bold; font-size: 14px; margin-top: 14px; text-align: center; }
-    .loading-subtext { color: #e2e8f0; font-size: 11px; margin-top: 4px; text-align: center; }
+
+    /* Toast & Prompt Preview */
+    .toast {
+      position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 99;
+      background: #0f172a; color: #fff; padding: 9px 12px; border-radius: 9px;
+      font-size: 11.5px; font-weight: 600; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      border-left: 4px solid var(--green);
+    }
+    .toast.err { border-left-color: var(--red); }
+    .toast.show { display: block; }
+
+    .prompt-fallback {
+      display: none;
+      margin-top: 8px;
+      padding: 8px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+    }
+    .footer-note { text-align: center; font-size: 11px; color: var(--muted); padding: 4px 0 8px; }
+    .sub-hint { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+
+    /* Modal Ringkas (Classroom & Salinan Minggu) */
+    .mini-panel {
+      display: none;
+      margin-top: 8px;
+      padding: 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+    }
+    .mini-panel.open { display: block; }
   </style>
 </head>
 <body>
-
-  <!-- MODAL PROMPT SIAP -->
-  <div id="modalPrompt" class="modal-overlay" style="display: none;">
-    <div class="modal-card">
-      <div class="modal-icon">📋</div>
-      <div class="modal-title">Prompt Prasekolah Siap!</div>
-      <div class="modal-sub1">☑️ Arahan AI telah dijana!</div>
-      <div class="modal-sub2">
-        Klik butang di bawah untuk salin & buka <b id="lblNamaAI">Gemini</b>, kemudian <b>Paste (Ctrl+V)</b>.
+  <div class="app-wrap">
+    <!-- Header Utama -->
+    <div class="header">
+      <div class="header-left">
+        <span>📖</span>
+        <span>Penjana AI e-RPH</span>
       </div>
-      <div class="modal-btn-group">
-        <button id="btnBukaAI" class="btn-buka-ai" onclick="bukaPlatformAI()">📋 Salin & Buka AI</button>
-        <button class="btn-tutup-modal" onclick="tutupModalAI()">Tutup</button>
-      </div>
+      <span class="ver-pill" id="hdrVersion">PRA v1.0.4</span>
     </div>
-  </div>
 
-  <!-- LOADING OVERLAY -->
-  <div id="loadingOverlay" class="modal-overlay" style="display: none; flex-direction: column;">
-    <div class="loader-spinner"></div>
-    <div id="loadingTitle" class="loading-text">Sedang Memproses...</div>
-    <div id="loadingSub" class="loading-subtext">Sila tunggu sebentar.</div>
-  </div>
+    <!-- 4 Tab Navigasi (Sama Seperti Aliran Perdana) -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="ai">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4V2m0 14v-2M8 9h2m10 0h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/></svg>
+        <span>AI</span>
+      </button>
+      <button class="tab-btn" data-tab="hantar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <span>Hantar eRPH</span>
+      </button>
+      <button class="tab-btn" data-tab="alatan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span>Alatan</span>
+      </button>
+      <button class="tab-btn" data-tab="cetak">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        <span>Cetak</span>
+      </button>
+    </div>
 
-  <div class="header-banner">
-    e-RPH PRASEKOLAH KPM
-    <div class="header-sub">Kurikulum Prasekolah 2026 (KP2026)</div>
-  </div>
-
-  <!-- Tab Bar -->
-  <div class="nav-tabs">
-    <div class="tab-item active" onclick="tukarTab('tab-ai', this)"><span class="tab-icon">🧸</span>AI RPH</div>
-    <div class="tab-item" onclick="tukarTab('tab-alatan', this)"><span class="tab-icon">🛠️</span>Alatan</div>
-    <div class="tab-item" onclick="tukarTab('tab-cetak', this)"><span class="tab-icon">🖨️</span>Cetak</div>
-    <div class="tab-item" onclick="tukarTab('tab-info', this)"><span class="tab-icon">🎓</span>GC & Info</div>
-  </div>
-
-  <div class="container">
-    
-    <!-- TAB 1: AI RPH PRASEKOLAH -->
-    <div id="tab-ai" class="tab-content active">
+    <!-- ==================== TAB 1: AI (GEMINI SAHAJA) ==================== -->
+    <div class="tab-pane active" id="pane-ai">
       <div class="card">
-        <div class="card-title">📑 1. IMBAS SLOT PRASEKOLAH</div>
-
-        <div class="tema-box">
-          <label>🎨 Tema Mingguan Semasa:</label>
-          <input type="text" id="txtTemaMingguan" placeholder="Cth: Diri Saya / Anggota Badan / Alam Hidupan">
+        <div class="card-head">
+          <div class="card-title">📋 1. IMBASAN E-RPH</div>
+          <div class="card-tools">
+            <span class="count-pill">📅 <span id="aiCount">0</span></span>
+            <button class="icon-btn" onclick="muatImbasan()" title="Imbas Semula PRA">↻</button>
+          </div>
         </div>
-        
-        <div class="stat-box">
-          <div>📊 Hari Ini: <span id="lblAhad" class="stat-val">0</span></div>
-          <div>|</div>
-          <div>📝 Seminggu: <span id="lblSeminggu" class="stat-val-green">0</span></div>
+        <div class="btn-row">
+          <button class="btn btn-soft-blue" onclick="tandaSemua('ai', true)">Tanda Semua</button>
+          <button class="btn btn-soft-red" onclick="tandaSemua('ai', false)">Nyah Tanda</button>
         </div>
-
-        <div class="btn-group">
-          <button class="btn-action btn-outline-blue" onclick="tandaSemua(true)">Tanda Semua</button>
-          <button class="btn-action btn-outline-red" onclick="tandaSemua(false)">Nyah Tanda</button>
-          <button class="btn-action btn-outline-green" onclick="muatRPH()">🔄</button>
-        </div>
-
-        <div class="item-list" id="senaraiRPH">
-          <div style="text-align: center; padding: 10px; color: #888;">Memuatkan slot prasekolah...</div>
-        </div>
+        <div class="rph-list-box" id="list-ai"><div class="empty-msg">Mengimbas tab Prasekolah...</div></div>
       </div>
 
       <div class="card">
-        <div class="card-title">✏️ 2. PEDAGOGI & JANA AI</div>
-
-        <div class="segment-row">
-          <span class="segment-label">📋 Bil. Objektif:</span>
-          <div class="segment-options">
-            <button class="segment-btn active" onclick="pilihSegment('obj', 1, this)">1</button>
-            <button class="segment-btn" onclick="pilihSegment('obj', 2, this)">2</button>
-            <button class="segment-btn" onclick="pilihSegment('obj', 3, this)">3</button>
+        <div class="card-head">
+          <div class="card-title">🤖 2. JANA ARAHAN AI</div>
+          <div class="obj-group">
+            <span>Obj</span>
+            <button class="obj-btn active" data-obj="1" onclick="pilihObj(1)">1</button>
+            <button class="obj-btn" data-obj="2" onclick="pilihObj(2)">2</button>
+            <button class="obj-btn" data-obj="3" onclick="pilihObj(3)">3</button>
           </div>
         </div>
 
-        <div class="segment-row">
-          <span class="segment-label">🤖 Platform AI:</span>
-          <div class="segment-options">
-            <button class="segment-btn active" onclick="pilihSegment('platform', 'Gemini', this)">Gemini</button>
-            <button class="segment-btn" onclick="pilihSegment('platform', 'ChatGPT', this)">ChatGPT</button>
-          </div>
-        </div>
-
-        <button class="btn-main" id="btnJana" onclick="janaArahanAI()">🚀 Jana Arahan Gemini (Prasekolah)</button>
-
-        <div class="toggle-container">
-          <span class="toggle-label">Nota / Strategi (cth: Pusat Pembelajaran)</span>
+        <div class="switch-row">
+          <span>📝 Nota Tambahan</span>
           <label class="switch">
-            <input type="checkbox" id="chkNotaManual" onchange="toggleNotaBox()">
+            <input type="checkbox" id="chkNota" onchange="toggleNota()" />
             <span class="slider"></span>
           </label>
         </div>
+        <textarea class="textarea" id="txtNota" style="display:none;min-height:54px" placeholder="Cth: Fokus aktiviti bermain plastisin / murid 5 tahun..."></textarea>
 
-        <textarea id="txtNotaTambahan" placeholder="Cth: Belajar melalui bermain, motor halus, aktiviti luar, murid 5 & 6 tahun..." style="display: none; margin-top: 8px;"></textarea>
+        <button class="btn btn-blue" id="btnJanaGemini" onclick="janaGemini()">🚀 Jana Arahan Gemini</button>
+
+        <div class="prompt-fallback" id="promptBox">
+          <div style="font-size:11px;font-weight:700;color:#1557b0;margin-bottom:5px">Arahan disalin! Jika tab Gemini tidak terbuka, klik butang di bawah:</div>
+          <textarea class="textarea" id="txtPromptPreview" style="min-height:60px;font-size:11px" readonly></textarea>
+          <div class="btn-row" style="margin-bottom:0">
+            <button class="btn btn-soft-blue" onclick="salinManual()">📋 Salin Semula</button>
+            <button class="btn btn-blue" onclick="bukaGemini()">✨ Buka Gemini</button>
+          </div>
+        </div>
       </div>
 
       <div class="card">
-        <div class="card-title">📥 3. IMPORT HASIL AI KE SHEET</div>
-        <textarea id="txtHasilAI" placeholder="Tampal jawapan AI di sini..."></textarea>
-        <button class="btn-main btn-import" onclick="importHasilAI()">⬇️ Import ke Sheet Prasekolah</button>
+        <div class="card-head">
+          <div class="card-title">📥 3. IMPORT HASIL AI</div>
+        </div>
+        <textarea class="textarea" id="txtImport" placeholder="Tampal jawapan Gemini di sini..."></textarea>
+        <button class="btn btn-green" id="btnImport" onclick="importHasilGemini()">⬇️ Import ke Sheet</button>
       </div>
-
-      <div id="statusMsg">Sistem Prasekolah Sedia.</div>
     </div>
 
-    <!-- TAB 2: ALATAN -->
-    <div id="tab-alatan" class="tab-content">
-      <div class="card" style="border-top: 3px solid var(--red);">
-        <div class="card-title" style="color: var(--red);">🗑️ 1. PADAM KANDUNGAN SLOT</div>
-        <p style="font-size:11px; color:#666; margin-bottom:8px;">
-          Pilih slot prasekolah yang hendak dipadam dan tentukan bahagiannya.
-        </p>
-
-        <div class="btn-group">
-          <button class="btn-action btn-outline-red" onclick="tandaSemuaPadam(true)">☑️ Tanda Semua</button>
-          <button class="btn-action btn-outline-red" onclick="tandaSemuaPadam(false)">☐ Nyah Tanda</button>
-          <button class="btn-action btn-outline-green" onclick="muatRPHPadam()">🔄</button>
+    <!-- ==================== TAB 2: HANTAR eRPH ==================== -->
+    <div class="tab-pane" id="pane-hantar">
+      <div class="card">
+        <button class="btn btn-blue" onclick="togglePanel('panelSalinan')">📑 1. Bina Salinan Minggu Baharu</button>
+        <div class="mini-panel" id="panelSalinan">
+          <input class="input" id="txtNamaSalinan" placeholder="Nama fail minggu baharu (biar kosong untuk auto)" />
+          <label class="rph-item" style="margin-bottom:6px">
+            <input type="checkbox" id="chkKosongSalinan" checked />
+            <span>Kosongkan isi RPH PRA (SK/SP, Objektif & Aktiviti)</span>
+          </label>
+          <button class="btn btn-blue" id="btnBuatSalinan" onclick="laksanaBinaSalinan()">Cipta Salinan Sekarang</button>
         </div>
+      </div>
 
-        <div class="item-list" id="senaraiRPHPadam" style="border-color: #ffcdd2; background: #fff5f5; max-height:130px; margin-bottom:8px;">
-          <div style="text-align: center; padding: 10px; color: #888;">Memuatkan...</div>
+      <div class="card">
+        <button class="btn btn-green" id="btnHantarERPH" onclick="laksanaHantarClassroom()">☁️ 2. Penghantaran e-RPH</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">📊 ANALISA PENGHANTARAN</div>
+          <div class="card-tools">
+            <span class="count-pill" id="crPct">0%</span>
+            <button class="icon-btn" onclick="muatAnalisa()" title="Segar Semula">↻</button>
+          </div>
         </div>
+        <div style="font-size:11px;color:var(--muted)" id="crSubtitle">Memuatkan status Google Classroom...</div>
+        <div class="progress-bar"><div class="progress-fill" id="crBar" style="width:0%"></div></div>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-lbl">JUMLAH</div><div class="stat-val" id="crJumlah">0</div></div>
+          <div class="stat-box"><div class="stat-lbl">HANTAR</div><div class="stat-val" style="color:var(--green)" id="crHantar">0</div></div>
+          <div class="stat-box"><div class="stat-lbl">BELUM</div><div class="stat-val" style="color:var(--red)" id="crBelum">0</div></div>
+        </div>
+        <div class="warn-pill" id="crWarn">Pautkan Google Classroom di bawah untuk semakan automatik</div>
+        <div class="chip-box">
+          <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px">Klik minggu untuk pilih terus:</div>
+          <div id="crWeekChips"><span style="font-size:11px;color:var(--muted)">Tiada minggu tertunggak</span></div>
+        </div>
+      </div>
 
-        <select id="selJenisPadam" style="width:100%; padding:7px; border-radius:6px; border:1px solid #ccc; font-size:11px; margin-bottom:8px; font-weight:600;">
-          <option value="semua">Padam Semua Lengkap (Bidang, SK/SP, Objektif, Aktiviti)</option>
-          <option value="sksp">Padam Bidang / SK / SP Sahaja</option>
-          <option value="obj_akt">Padam Objektif & Aktiviti Sahaja</option>
-          <option value="akt">Padam Aktiviti & BBM Sahaja</option>
+      <div class="card">
+        <button class="btn btn-purple" onclick="bukaPanelClassroom()">🧑‍🏫 Admin Google Classroom</button>
+        <div class="mini-panel" id="panelClassroom">
+          <div class="sub-hint">Pilih kelas Google Classroom anda untuk penghantaran & analisa:</div>
+          <select class="select" id="selKursus"><option value="">-- Klik Muat Senarai Kelas --</option></select>
+          <div class="btn-row" style="margin-bottom:0">
+            <button class="btn btn-soft-blue" onclick="muatSenaraiKursus()">↻ Muat Kelas</button>
+            <button class="btn btn-purple" onclick="simpanKursus()">💾 Simpan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">☁️ KEMAS KINI SISTEM</div>
+          <div class="card-tools">
+            <span class="count-pill" id="verStatus">✓ Terkini</span>
+            <button class="icon-btn" onclick="semakVersi()" title="Semak Versi">↻</button>
+          </div>
+        </div>
+        <div class="ver-row">
+          <span>Anda: <strong id="verLocal">v1.0.4</strong></span>
+          <span>Master: <strong style="color:var(--blue)" id="verMaster">v1.0.4</strong></span>
+        </div>
+        <button class="btn btn-soft-blue" onclick="segerakSemula()">🔄 Segerak Semula</button>
+      </div>
+
+      <div class="footer-note">e-RPH Prasekolah • Cikgu Zairi</div>
+    </div>
+
+    <!-- ==================== TAB 3: ALATAN (ATURAN PRA SAHAJA) ==================== -->
+    <div class="tab-pane" id="pane-alatan">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🗑️ 1. PADAM KANDUNGAN RPH</div>
+          <button class="icon-btn" onclick="muatImbasan()" title="Imbas Semula">↻</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-soft-red" onclick="tandaSemua('padam', true)">Tanda Semua</button>
+          <button class="btn btn-soft-slate" onclick="tandaSemua('padam', false)">Nyah Tanda</button>
+        </div>
+        <div class="rph-list-box" id="list-padam" style="margin-bottom:8px"><div class="empty-msg">Tiada RPH dikesan.</div></div>
+        <select class="select" id="selJenisPadam">
+          <option value="semua">Padam Semua Lengkap (SK/SP, Obj & Akt)</option>
+          <option value="sksp">Padam SK & SP Sahaja (B10:K16)</option>
+          <option value="obj_akt">Padam Objektif & Aktiviti (B18:K26)</option>
+          <option value="akt">Padam Aktiviti Sahaja (B22:K26)</option>
         </select>
-
-        <button class="btn-main btn-danger" onclick="prosesPadamTerpilih()">🗑️ Padam Bahagian Terpilih</button>
+        <button class="btn btn-red" id="btnPadamTerpilih" onclick="laksanaPadam()">🗑️ Padam Terpilih</button>
       </div>
 
       <div class="card">
-        <div class="card-title">🛠️ 2. UTILITI & RUTIN PRASEKOLAH</div>
-        <button class="btn-main btn-import" style="margin-bottom:6px;" onclick="prosesAutoRutin()">✨ Auto-Isi Rutin (Perbualan Awal, Rehat & Penutup)</button>
-        <button class="btn-main" style="margin-bottom:6px;" onclick="jalankanUtiliti('AutoBaikiAllRPH_Fixed', 'Membaiki dropdown KP2026...')">🧠 Auto Baiki Dropdown KP2026</button>
-        <button class="btn-main btn-warning" style="margin-bottom:6px;" onclick="jalankanUtiliti('generateKumpA', 'Menjana Kumpulan A (Ahad–Khamis)...')">🔁 Jana Kump A (Ahad–Khamis)</button>
-        <button class="btn-main btn-warning" style="margin-bottom:6px;" onclick="jalankanUtiliti('generateKumpB', 'Menjana Kumpulan B (Isnin–Jumaat)...')">🔁 Jana Kump B (Isnin–Jumaat)</button>
+        <div class="card-head"><div class="card-title">📅 2. HARI KUMPULAN A / B</div></div>
+        <div class="sub-hint">Pilih tarikh Ahad atau Isnin di tab <strong>MENU (sel H5)</strong> dahulu.</div>
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn btn-soft-amber" onclick="jalankan('generateKumpA')">Kump A (Ahad)</button>
+          <button class="btn btn-soft-amber" onclick="jalankan('generateKumpB')">Kump B (Isnin)</button>
+        </div>
       </div>
 
-      <div class="card" style="border-top: 3px solid var(--purple);">
-        <div class="card-title" style="color: var(--purple-dark);">👁️ 3. PAPAR / SEMBUNYI SLOT KOSONG</div>
-        <p style="font-size:11px; color:#666; margin-bottom:10px; line-height:1.4;">
-          Sembunyikan baris slot yang tiada isi supaya paparan mingguan lebih kemas.
-        </p>
-        <div style="display: flex; gap: 8px;">
-          <button class="btn-purple-solid" onclick="prosesSembunyiKosong()">🙈 Sembunyi Kosong</button>
-          <button class="btn-purple-light" onclick="prosesPaparSemua()">📖 Papar Semua</button>
+      <div class="card">
+        <div class="card-head"><div class="card-title">👁️ 3. PAPARAN BARIS RPH</div></div>
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn btn-blue" onclick="jalankan('autoKesanDanHideHarian')">🙈 Sembunyi Kosong</button>
+          <button class="btn btn-soft-blue" onclick="jalankan('paparSemua7Hari')">👁️ Papar Semua</button>
         </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">📑 4. JAJARAN TULISAN (PRA)</div></div>
+        <div class="sub-hint">Mengikut RPH bertanda di atas (atau tab hari aktif).</div>
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn btn-soft-blue" onclick="tetapJajaran('kiri')">BM / BI (Kiri)</button>
+          <button class="btn btn-soft-green" onclick="tetapJajaran('kanan')">Jawi / Arab (Kanan)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">🔧 5. PENYELENGGARAAN PRA</div></div>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px">
+          <select class="select" id="selBilSlot" style="margin-bottom:0">
+            <option value="1">Papar 1 Slot RPH</option>
+            <option value="2">Papar 2 Slot RPH</option>
+            <option value="3">Papar 3 Slot RPH</option>
+            <option value="4">Papar 4 Slot RPH</option>
+            <option value="5" selected>Papar 5 Slot RPH</option>
+            <option value="6">Papar 6 Slot RPH</option>
+            <option value="7">Papar 7 Slot RPH</option>
+            <option value="8">Papar 8 Slot RPH</option>
+            <option value="9">Papar 9 Slot RPH</option>
+            <option value="10">Papar 10 Slot RPH</option>
+          </select>
+          <button class="btn btn-soft-blue" style="width:auto;padding:8px 12px" onclick="tetapBilSlot()">Set</button>
+        </div>
+        <button class="btn btn-soft-amber" onclick="jalankan('AutoBaikiAllRPH_Fixed')">🛠️ Baik Pulih Tapak RPH (Dropdown PRA)</button>
       </div>
     </div>
 
-    <!-- TAB 3: CETAK -->
-    <div id="tab-cetak" class="tab-content">
+    <!-- ==================== TAB 4: CETAK ==================== -->
+    <div class="tab-pane" id="pane-cetak">
       <div class="card">
-        <div class="card-title">🖨️ CETAK / SIMPAN PDF PRASEKOLAH</div>
-        <p style="font-size:11px; color:#666; margin-bottom:8px;">
-          Tandakan slot prasekolah yang ingin disimpan sebagai PDF.
-        </p>
-
-        <div class="btn-group" style="margin-bottom:8px;">
-          <button class="btn-action btn-outline-blue" onclick="tandaSemuaCetak(true)">Tanda Semua</button>
-          <button class="btn-action btn-outline-red" onclick="tandaSemuaCetak(false)">Nyah Tanda</button>
-          <button class="btn-action btn-outline-green" onclick="muatRPHCetak()">🔄</button>
+        <div class="card-head">
+          <div class="card-title">📄 CETAK / SIMPAN PDF</div>
+          <button class="icon-btn amber" onclick="muatImbasan()" title="Imbas Semula">↻</button>
         </div>
-
-        <div class="item-list" id="senaraiRPHCetak" style="max-height:160px; margin-bottom:8px;">
-          <div style="text-align: center; padding: 10px; color: #888;">Memuatkan...</div>
+        <div class="sub-hint">Tandakan RPH Prasekolah untuk dieksport ke format PDF A4.</div>
+        <div class="btn-row">
+          <button class="btn btn-soft-blue" onclick="tandaSemua('cetak', true)">Tanda Semua</button>
+          <button class="btn btn-soft-slate" onclick="tandaSemua('cetak', false)">Nyah Tanda</button>
         </div>
-
-        <button class="btn-main btn-warning" onclick="prosesMuatTurunPDF()">📥 Muat Turun PDF</button>
+        <div class="rph-list-box" id="list-cetak" style="margin-bottom:10px"><div class="empty-msg">Tiada RPH dikesan.</div></div>
+        <button class="btn btn-amber" id="btnMuatPDF" onclick="laksanaCetakPDF()">📄 Muat Turun PDF</button>
       </div>
-    </div>
 
-    <!-- TAB 4: GC & INFO -->
-    <div id="tab-info" class="tab-content">
       <div class="card">
-        <div class="card-title" style="justify-content: center; color: var(--primary); font-size: 12px; margin-bottom: 12px;">
-          ℹ️ MAKLUMAT & GOOGLE CLASSROOM
-        </div>
-
-        <button class="btn-info-purple" onclick="google.script.run.infoLink()">🌐 SITE e-RPH PRASEKOLAH</button>
-        <button class="btn-info-purple" onclick="google.script.run.PanduanCaraBina01()">▶️ PANDUAN KP2026</button>
-        <button class="btn-info-purple" onclick="google.script.run.PanduanCaraBina02()">▶️ PANDUAN e-RPHKPM</button>
-        
-        <button class="btn-info-dark-purple" onclick="toggleGCPanel()">🎓 GOOGLE CLASSROOM PRASEKOLAH</button>
-
-        <div class="sub-card-gc" id="gcPanel" style="display: none;">
-          <div class="form-group-gc">
-            <label>Pilih Kelas Prasekolah (Guru):</label>
-            <select id="selKelasGuru" onchange="muatTopikGC()">
-              <option value="">-- Sila Pilih Kelas --</option>
-            </select>
-          </div>
-
-          <div class="form-group-gc">
-            <label>Pilih / Bina Topik:</label>
-            <select id="selTopikGC" onchange="semakTopikBaharu()">
-              <option value="">-- Pilih Kelas Terlebih Dahulu --</option>
-            </select>
-          </div>
-
-          <div id="boxInputTopikBaharu" style="display: none; margin-bottom: 8px;">
-            <input type="text" id="txtTopikBaharu" placeholder="Masukkan nama topik baharu..." style="width:100%; padding:6px; border-radius:6px; border:1px solid #2e7d32; font-size:11px;">
-          </div>
-
-          <button class="btn-green-gc" onclick="janaAssignmentSetahunGC()">
-            🚀 Admin GC Jana Asigment Berjadual Setahun
-          </button>
-        </div>
-
-        <div class="info-footer">
-          <div style="font-weight: 700; color: #4b5563; margin-bottom: 2px;">e-RPH PRASEKOLAH KPM</div>
-          <div><b style="color: #d32f2f;">❗</b> Disediakan oleh: Cikgu Zairi e-RPHKPM</div>
-          <div><b style="color: #d32f2f;">❗</b> Hak Milik Terpelihara</div>
+        <button class="btn btn-blue" onclick="bukaPortal('portal')">🧭 Pusat Rujukan & Portal</button>
+        <div class="btn-row" style="margin-top:8px;margin-bottom:0">
+          <button class="btn btn-soft-slate" onclick="bukaPortal('video1')">▶️ Panduan 1</button>
+          <button class="btn btn-soft-slate" onclick="bukaPortal('video2')">▶️ Panduan 2</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script>
-    let selectedPlatform = 'Gemini';
-    let selectedObj = 1;
-    let targetUrlAI = 'https://gemini.google.com';
-    let generatedPrompt = "";
+  <div class="toast" id="toast"></div>
 
-    window.onload = function() {
-      muatRPH();
-      muatRPHCetak();
-      muatRPHPadam();
+  <script>
+    var scannedItems = [];
+    var selectedObj = 1;
+    var selectedCourseWorkId = "";
+    var portalLinks = {
+      portal: "https://bit.ly/siteerphkpm",
+      video1: "https://youtu.be/DeYjEHWWnAg",
+      video2: "https://youtu.be/u51ixWLp6Qg"
     };
 
-    function tukarTab(tabId, elem) {
-      document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-      elem.classList.add('active');
-      document.getElementById(tabId).classList.add('active');
+    // Tukar Tab
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+        document.querySelectorAll('.tab-pane').forEach(function(p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'hantar') { muatAnalisa(); semakVersi(); }
+      });
+    });
+
+    // Init
+    window.addEventListener('load', function() {
+      muatImbasan();
+      google.script.run.withSuccessHandler(function(l) { if (l) portalLinks = l; }).getPortalLinks();
+    });
+
+    function showToast(msg, isErr) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast show' + (isErr ? ' err' : '');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(function() { t.className = 'toast'; }, 3800);
     }
 
-    function showLoader(title, sub) {
-      document.getElementById('loadingTitle').innerText = title || "Sedang Memproses...";
-      document.getElementById('loadingSub').innerText = sub || "Sila tunggu sebentar.";
-      document.getElementById('loadingOverlay').style.display = 'flex';
+    function muatImbasan() {
+      ['list-ai', 'list-padam', 'list-cetak'].forEach(function(id) {
+        document.getElementById(id).innerHTML = '<div class="empty-msg">Mengimbas tab Prasekolah...</div>';
+      });
+      google.script.run
+        .withSuccessHandler(function(res) {
+          scannedItems = res.items || [];
+          document.getElementById('aiCount').textContent = res.semingguCount || 0;
+          if (res.version) document.getElementById('hdrVersion').textContent = 'PRA ' + res.version;
+          renderChecklist('ai', 'list-ai');
+          renderChecklist('padam', 'list-padam');
+          renderChecklist('cetak', 'list-cetak');
+        })
+        .withFailureHandler(function(err) {
+          showToast('Ralat imbasan: ' + err.message, true);
+        })
+        .scanRPH();
     }
 
-    function hideLoader() {
-      document.getElementById('loadingOverlay').style.display = 'none';
+    function renderChecklist(prefix, containerId) {
+      var box = document.getElementById(containerId);
+      if (!scannedItems.length) {
+        box.innerHTML = '<div class="empty-msg">Tiada SK/SP Prasekolah diisi (B12:I16).</div>';
+        return;
+      }
+      var grouped = {};
+      scannedItems.forEach(function(it) {
+        if (!grouped[it.hari]) grouped[it.hari] = [];
+        grouped[it.hari].push(it);
+      });
+
+      var html = '';
+      Object.keys(grouped).forEach(function(hari) {
+        html += '<div class="day-group-title">' + hari + '</div>';
+        grouped[hari].forEach(function(it) {
+          html += '<label class="rph-item">' +
+            '<input type="checkbox" class="chk-' + prefix + '" value="' + it.id + '" />' +
+            '<span>' + escapeHtml(it.label) + (it.hasObj ? ' <strong style="color:#169c52">✓</strong>' : '') + '</span>' +
+          '</label>';
+        });
+      });
+      box.innerHTML = html;
     }
 
-    function toggleGCPanel() {
-      const panel = document.getElementById('gcPanel');
-      if (panel.style.display === 'none' || panel.style.display === '') {
-        panel.style.display = 'block';
-        muatKelasGC();
+    function tandaSemua(prefix, state) {
+      document.querySelectorAll('.chk-' + prefix).forEach(function(c) { c.checked = state; });
+    }
+
+    function getChecked(prefix) {
+      var arr = [];
+      document.querySelectorAll('.chk-' + prefix + ':checked').forEach(function(c) { arr.push(c.value); });
+      return arr;
+    }
+
+    function pilihObj(n) {
+      selectedObj = n;
+      document.querySelectorAll('.obj-btn').forEach(function(b) {
+        b.classList.toggle('active', parseInt(b.dataset.obj, 10) === n);
+      });
+    }
+
+    function toggleNota() {
+      var on = document.getElementById('chkNota').checked;
+      document.getElementById('txtNota').style.display = on ? 'block' : 'none';
+    }
+
+    function togglePanel(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    // ---- TAB 1: GEMINI SAHAJA ----
+    function janaGemini() {
+      var selected = getChecked('ai');
+      if (!selected.length) {
+        showToast('Sila tandakan sekurang-kurangnya 1 RPH di atas dahulu.', true);
+        return;
+      }
+      var btn = document.getElementById('btnJanaGemini');
+      btn.disabled = true;
+      btn.textContent = '⏳ Menjana Arahan Gemini...';
+      var nota = document.getElementById('chkNota').checked ? document.getElementById('txtNota').value : '';
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          btn.disabled = false;
+          btn.textContent = '🚀 Jana Arahan Gemini';
+          document.getElementById('txtPromptPreview').value = res.prompt;
+          document.getElementById('promptBox').style.display = 'block';
+          copyTextSafe(res.prompt);
+          showToast('✅ Arahan ' + res.count + ' RPH PRA disalin! Membuka Gemini...');
+          bukaGemini();
+        })
+        .withFailureHandler(function(err) {
+          btn.disabled = false;
+          btn.textContent = '🚀 Jana Arahan Gemini';
+          showToast(err.message, true);
+        })
+        .generatePromptsStrict(selectedObj, nota, selected);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function() { fallbackCopy(text); });
       } else {
-        panel.style.display = 'none';
+        fallbackCopy(text);
       }
     }
 
-    function muatKelasGC() {
-      const selKelas = document.getElementById('selKelasGuru');
-      selKelas.innerHTML = '<option value="">-- Memuatkan Kelas... --</option>';
+    function fallbackCopy(text) {
+      var ta = document.getElementById('txtPromptPreview');
+      ta.value = text;
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+    }
+
+    function salinManual() {
+      copyTextSafe(document.getElementById('txtPromptPreview').value);
+      showToast('📋 Arahan Gemini disalin semula.');
+    }
+
+    function bukaGemini() {
+      window.open('https://gemini.google.com/app', '_blank');
+    }
+
+    function importHasilGemini() {
+      var txt = document.getElementById('txtImport').value;
+      if (!txt.trim()) { showToast('Sila tampal jawapan Gemini dahulu.', true); return; }
+      var btn = document.getElementById('btnImport');
+      btn.disabled = true;
+      btn.textContent = '⏳ Mengimport ke Sheet...';
 
       google.script.run
-        .withSuccessHandler(function(courses) {
-          selKelas.innerHTML = '<option value="">-- Sila Pilih Kelas --</option>';
-          if (courses && courses.length > 0) {
-            courses.forEach(function(c) {
-              const opt = document.createElement('option');
-              opt.value = c.id;
-              opt.textContent = c.name;
-              selKelas.appendChild(opt);
-            });
+        .withSuccessHandler(function(msg) {
+          btn.disabled = false;
+          btn.textContent = '⬇️ Import ke Sheet';
+          document.getElementById('txtImport').value = '';
+          showToast(msg);
+          muatImbasan();
+        })
+        .withFailureHandler(function(err) {
+          btn.disabled = false;
+          btn.textContent = '⬇️ Import ke Sheet';
+          showToast(err.message, true);
+        })
+        .importRPHStrict(txt);
+    }
+
+    // ---- TAB 2: HANTAR e-RPH ----
+    function laksanaBinaSalinan() {
+      var btn = document.getElementById('btnBuatSalinan');
+      btn.disabled = true;
+      btn.textContent = '⏳ Membina salinan...';
+      var nama = document.getElementById('txtNamaSalinan').value;
+      var kosong = document.getElementById('chkKosongSalinan').checked;
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          btn.disabled = false;
+          btn.textContent = 'Cipta Salinan Sekarang';
+          showToast('✅ Salinan "' + res.name + '" berjaya dibina!');
+          window.open(res.url, '_blank');
+        })
+        .withFailureHandler(function(err) {
+          btn.disabled = false;
+          btn.textContent = 'Cipta Salinan Sekarang';
+          showToast(err.message, true);
+        })
+        .binaSalinanMingguBaharu(nama, kosong);
+    }
+
+    function muatAnalisa() {
+      google.script.run
+        .withSuccessHandler(function(a) {
+          document.getElementById('crPct').textContent = (a.pct || 0) + '%';
+          document.getElementById('crBar').style.width = (a.pct || 0) + '%';
+          document.getElementById('crJumlah').textContent = a.jumlah || 0;
+          document.getElementById('crHantar').textContent = a.hantar || 0;
+          document.getElementById('crBelum').textContent = a.belum || 0;
+          document.getElementById('crSubtitle').textContent = (a.courseName || 'Belum dipautkan') + ' • ' + (a.topicName || '');
+
+          if (!a.connected) {
+            document.getElementById('crWarn').textContent = a.error ? ('Ralat: ' + a.error) : 'Pautkan kelas di Admin Google Classroom';
+            document.getElementById('crWeekChips').innerHTML = '<span style="font-size:11px;color:#64748b">Belum disambungkan</span>';
+            return;
+          }
+
+          document.getElementById('crWarn').textContent = a.belum > 0
+            ? ('🕒 ' + a.belum + ' minggu belum dihantar')
+            : '✅ Semua minggu telah dihantar!';
+
+          if (!a.belumList || !a.belumList.length) {
+            document.getElementById('crWeekChips').innerHTML = '<span style="font-size:11px;color:#169c52;font-weight:700">Tiada tugasan tertunggak</span>';
           } else {
-            selKelas.innerHTML = '<option value="">Tiada Kelas Dijumpai</option>';
+            document.getElementById('crWeekChips').innerHTML = a.belumList.map(function(w) {
+              return '<span class="week-chip ' + (selectedCourseWorkId === w.id ? 'selected' : '') + '" onclick="pilihMingguCR(\'' + w.id + '\', this)" title="' + escapeHtml(w.title) + '">' + escapeHtml(w.code) + '</span>';
+            }).join('');
           }
         })
-        .withFailureHandler(function() {
-          selKelas.innerHTML = '<option value="">❌ Ralat Memuatkan Kelas</option>';
-        })
-        .getTeacherCourses();
+        .withFailureHandler(function(e) { showToast(e.message, true); })
+        .getAnalisaPenghantaran();
     }
 
-    function muatTopikGC() {
-      const courseId = document.getElementById('selKelasGuru').value;
-      const selTopik = document.getElementById('selTopikGC');
-      document.getElementById('boxInputTopikBaharu').style.display = 'none';
+    function pilihMingguCR(id, el) {
+      selectedCourseWorkId = id;
+      document.querySelectorAll('.week-chip').forEach(function(c) { c.classList.remove('selected'); });
+      el.classList.add('selected');
+      showToast('Minggu dipilih: ' + el.textContent + '. Klik 2. Penghantaran e-RPH.');
+    }
 
-      if (!courseId) {
-        selTopik.innerHTML = '<option value="">-- Pilih Kelas Terlebih Dahulu --</option>';
-        return;
-      }
+    function bukaPanelClassroom() {
+      togglePanel('panelClassroom');
+    }
 
-      selTopik.innerHTML = '<option value="">-- Memuatkan Topik... --</option>';
-
+    function muatSenaraiKursus() {
       google.script.run
-        .withSuccessHandler(function(topics) {
-          selTopik.innerHTML = '<option value="">-- Pilih Topik --</option>';
-          selTopik.innerHTML += '<option value="NEW">➕ + Bina Topik Baharu...</option>';
-          if (topics && topics.length > 0) {
-            topics.forEach(function(t) {
-              const opt = document.createElement('option');
-              opt.value = t.id;
-              opt.textContent = t.name;
-              selTopik.appendChild(opt);
-            });
-          }
+        .withSuccessHandler(function(list) {
+          var sel = document.getElementById('selKursus');
+          sel.innerHTML = list.map(function(c) {
+            return '<option value="' + c.id + '">' + escapeHtml(c.name + (c.section ? ' (' + c.section + ')' : '')) + '</option>';
+          }).join('') || '<option value="">Tiada kelas aktif</option>';
+          showToast('✅ ' + list.length + ' kelas Classroom dimuatkan.');
         })
-        .withFailureHandler(function() {
-          selTopik.innerHTML = '<option value="">-- Pilih Topik --</option><option value="NEW">➕ + Bina Topik Baharu...</option>';
-        })
-        .getClassroomTopics(courseId);
+        .withFailureHandler(function(e) { showToast(e.message, true); })
+        .getSenaraiKursusClassroom();
     }
 
-    function semakTopikBaharu() {
-      const val = document.getElementById('selTopikGC').value;
-      document.getElementById('boxInputTopikBaharu').style.display = (val === 'NEW') ? 'block' : 'none';
-    }
-
-    function janaAssignmentSetahunGC() {
-      const courseId = document.getElementById('selKelasGuru').value;
-      const topicOption = document.getElementById('selTopikGC').value;
-      const newTopicName = document.getElementById('txtTopikBaharu').value.trim();
-
-      if (!courseId) return alert("Sila pilih Kelas terlebih dahulu.");
-      if (!topicOption) return alert("Sila pilih Topik atau pilih 'Bina Topik Baharu'.");
-      if (topicOption === 'NEW' && !newTopicName) return alert("Sila masukkan nama topik baharu.");
-      if (!confirm("Adakah anda pasti untuk menjana tugasan e-RPH Prasekolah setahun ke dalam Google Classroom?")) return;
-
-      setStatus("Sedang menjana tugasan setahun...");
-      showLoader("Menjana Tugasan Google Classroom...", "Sila tunggu sehingga 42 minggu selesai dijadualkan.");
-
+    function simpanKursus() {
+      var id = document.getElementById('selKursus').value;
+      if (!id) { showToast('Sila muat & pilih kelas dahulu.', true); return; }
       google.script.run
-        .withSuccessHandler(function(res) {
-          hideLoader();
-          setStatus("✅ Proses penjanaan selesai!");
-          alert(res);
-          muatTopikGC();
-        })
-        .withFailureHandler(function(err) {
-          hideLoader();
-          setStatus("❌ Ralat: " + err.message);
-          alert("Ralat: " + err.message);
-        })
-        .janaAssignmentSetahun(courseId, topicOption, newTopicName);
+        .withSuccessHandler(function(msg) { showToast(msg); muatAnalisa(); })
+        .withFailureHandler(function(e) { showToast(e.message, true); })
+        .simpanTetapanClassroom(id, 'Penghantaran e-RPH Prasekolah');
     }
 
-    function pilihSegment(jenis, val, elem) {
-      const parent = elem.parentNode;
-      parent.querySelectorAll('.segment-btn').forEach(b => b.classList.remove('active'));
-      elem.classList.add('active');
-
-      if (jenis === 'platform') {
-        selectedPlatform = val;
-        document.getElementById('btnJana').innerText = "🚀 Jana Arahan " + val + " (Prasekolah)";
-      } else if (jenis === 'obj') {
-        selectedObj = val;
-      }
-    }
-
-    function tandaSemua(flag) {
-      document.querySelectorAll('.chk-rph').forEach(c => c.checked = flag);
-    }
-
-    function setStatus(msg) {
-      document.getElementById('statusMsg').innerText = msg;
-    }
-
-    function muatRPH() {
-      document.getElementById('senaraiRPH').innerHTML = `
-        <div style="text-align: center; padding: 12px; color: #b91c1c; font-weight: bold; font-size: 11px; line-height: 1.4;">
-          Sedang mengimbas slot prasekolah.<br>Pastikan Bidang & Standard Pembelajaran (SP) telah dipilih.
-        </div>
-      `;
-
+    function laksanaHantarClassroom() {
+      var btn = document.getElementById('btnHantarERPH');
+      btn.disabled = true;
+      btn.textContent = '⏳ Menghantar e-RPH...';
       google.script.run
-        .withSuccessHandler(function(data) {
-          document.getElementById('lblAhad').innerText = data.ahadCount || 0;
-          document.getElementById('lblSeminggu').innerText = data.semingguCount || 0;
-          if (data.tema && !document.getElementById('txtTemaMingguan').value) {
-            document.getElementById('txtTemaMingguan').value = data.tema;
-          }
-          paparSenaraiRPH(data.items);
+        .withSuccessHandler(function(msg) {
+          btn.disabled = false;
+          btn.textContent = '☁️ 2. Penghantaran e-RPH';
+          showToast(msg);
+          muatAnalisa();
         })
-        .withFailureHandler(function(err) {
-          document.getElementById('senaraiRPH').innerHTML = `<div style="color: red; text-align: center; padding: 10px;">❌ Ralat: ${err.message}</div>`;
+        .withFailureHandler(function(e) {
+          btn.disabled = false;
+          btn.textContent = '☁️ 2. Penghantaran e-RPH';
+          showToast(e.message, true);
         })
-        .scanRPH();
+        .hantarERPHKeClassroom(selectedCourseWorkId);
     }
 
-    function paparSenaraiRPH(items) {
-      const container = document.getElementById('senaraiRPH');
-      container.innerHTML = '';
-
-      if (!items || items.length === 0) {
-        container.innerHTML = '<div style="color:#888; text-align:center; padding:10px;">Tiada slot RPH aktif dijumpai.</div>';
-        return;
-      }
-
-      let hariSemasa = '';
-      items.forEach(item => {
-        if (item.hari !== hariSemasa) {
-          hariSemasa = item.hari;
-          const groupHeader = document.createElement('div');
-          groupHeader.className = 'day-label';
-          groupHeader.innerText = hariSemasa;
-          container.appendChild(groupHeader);
-        }
-
-        const uniqueId = item.hari + "|" + item.slot;
-        const label = document.createElement('label');
-        label.className = 'checkbox-item';
-        label.innerHTML = `<input type="checkbox" class="chk-rph" value="${uniqueId}" ${item.checked ? 'checked' : ''}> <span class="slot-badge">${item.masa || 'Slot'}</span> <span>${item.subjek}</span>`;
-        container.appendChild(label);
-      });
+    function semakVersi() {
+      google.script.run.withSuccessHandler(function(v) {
+        document.getElementById('verLocal').textContent = v.localVersion;
+        document.getElementById('verMaster').textContent = v.masterVersion;
+        document.getElementById('verStatus').textContent = v.isLatest ? '✓ Terkini' : '⬆️ Ada Kemas Kini';
+      }).semakVersiSistem(true);
     }
 
-    function copyTeksSelamat(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).catch(function() { salinManual(text); });
-      } else {
-        salinManual(text);
-      }
-    }
-
-    function salinManual(text) {
-      const textArea = document.createElement("textarea");
-      textArea.value = text;
-      textArea.style.position = "fixed";
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
-      try { document.execCommand('copy'); } catch (err) {}
-      document.body.removeChild(textArea);
-    }
-
-    function toggleNotaBox() {
-      const chk = document.getElementById('chkNotaManual');
-      document.getElementById('txtNotaTambahan').style.display = chk.checked ? 'block' : 'none';
-    }
-
-    function janaArahanAI() {
-      const selectedSlots = Array.from(document.querySelectorAll('.chk-rph:checked')).map(cb => cb.value);
-      if (selectedSlots.length === 0) {
-        alert("Sila tandakan sekurang-kurangnya satu slot prasekolah.");
-        return;
-      }
-
-      const tema = document.getElementById('txtTemaMingguan').value.trim();
-      const chkNota = document.getElementById('chkNotaManual').checked;
-      const notaTeks = chkNota ? document.getElementById('txtNotaTambahan').value.trim() : "";
-
-      setStatus("Sedang menjana arahan AI Prasekolah...");
-      showLoader("Sedang Menjana Arahan AI...", "Mengekstrak Bidang, SK/SP & Tema Prasekolah anda.");
-      
+    function segerakSemula() {
+      showToast('🔄 Menyegerak paparan & versi terbaharu dari GitHub...');
       google.script.run
-        .withSuccessHandler(function(promptText) {
-          hideLoader();
-          generatedPrompt = promptText;
-          setStatus("✅ Prompt Prasekolah sedia untuk disalin!");
-          paparModalPrompt();
+        .withSuccessHandler(function(msg) {
+          showToast(msg || '✅ Segerak GitHub berjaya!');
         })
-        .withFailureHandler(function(err) {
-          hideLoader();
-          setStatus("❌ Ralat: " + err.message);
-          alert("Ralat: " + err.message);
+        .withFailureHandler(function(e) {
+          showToast('Ralat segerak GitHub: ' + e.message, true);
         })
-        .generatePromptsStrict(selectedObj, notaTeks, tema, selectedSlots);
+        .segerakSemulaGitHub();
     }
 
-    function paparModalPrompt() {
-      const isGemini = selectedPlatform === 'Gemini';
-      const namaPlatform = isGemini ? 'Gemini' : 'ChatGPT';
-      targetUrlAI = isGemini ? 'https://gemini.google.com' : 'https://chatgpt.com';
+    // ---- TAB 3: ALATAN PRA ----
+    function laksanaPadam() {
+      var ids = getChecked('padam');
+      if (!ids.length) { showToast('Sila tandakan RPH yang ingin dipadam.', true); return; }
+      var jenis = document.getElementById('selJenisPadam').value;
+      if (!confirm('Sahkan padam ' + ids.length + ' slot RPH Prasekolah terpilih?')) return;
 
-      document.getElementById('lblNamaAI').innerText = namaPlatform;
-      document.getElementById('btnBukaAI').innerText = "📋 Salin & Buka " + namaPlatform;
-      document.getElementById('modalPrompt').style.display = 'flex';
-    }
-
-    function bukaPlatformAI() {
-      copyTeksSelamat(generatedPrompt);
-      window.open(targetUrlAI, '_blank');
-      tutupModalAI();
-    }
-
-    function tutupModalAI() {
-      document.getElementById('modalPrompt').style.display = 'none';
-    }
-
-    function importHasilAI() {
-      const kandungan = document.getElementById('txtHasilAI').value;
-      if (!kandungan.trim()) {
-        alert("Sila tampal jawapan daripada AI terlebih dahulu.");
-        return;
-      }
-
-      setStatus("Sedang mengimport data ke Sheet Prasekolah...");
-      showLoader("Mengimport RPH Prasekolah...", "Memasukkan Objektif, Aktiviti & BBM ke dalam helaian.");
-
+      var btn = document.getElementById('btnPadamTerpilih');
+      btn.disabled = true;
       google.script.run
-        .withSuccessHandler(function(res) {
-          hideLoader();
-          setStatus("✅ " + res);
-          alert(res);
-          document.getElementById('txtHasilAI').value = "";
-          muatRPH();
+        .withSuccessHandler(function(msg) {
+          btn.disabled = false;
+          showToast(msg);
+          muatImbasan();
         })
-        .withFailureHandler(function(err) {
-          hideLoader();
-          setStatus("❌ Ralat: " + err.message);
-          alert("Ralat: " + err.message);
+        .withFailureHandler(function(e) {
+          btn.disabled = false;
+          showToast(e.message, true);
         })
-        .importRPHStrict(kandungan);
+        .padamRPHTerpilih(ids, jenis);
     }
 
-    function muatRPHCetak() {
-      document.getElementById('senaraiRPHCetak').innerHTML = `<div style="text-align: center; padding: 10px; color: #888;">Memuatkan...</div>`;
+    function jalankan(fnName) {
+      showToast('⏳ Memproses...');
       google.script.run
-        .withSuccessHandler(function(data) { paparSenaraiCetak(data.items); })
-        .scanRPH();
+        .withSuccessHandler(function(msg) { showToast(msg || '✅ Selesai.'); })
+        .withFailureHandler(function(e) { showToast(e.message, true); })[fnName]();
     }
 
-    function paparSenaraiCetak(items) {
-      const container = document.getElementById('senaraiRPHCetak');
-      container.innerHTML = '';
-      if (!items || items.length === 0) {
-        container.innerHTML = '<div style="color:#888; text-align:center; padding:10px;">Tiada data RPH.</div>';
-        return;
-      }
-
-      let hariSemasa = '';
-      items.forEach(item => {
-        if (item.hari !== hariSemasa) {
-          hariSemasa = item.hari;
-          const groupHeader = document.createElement('div');
-          groupHeader.className = 'day-label';
-          groupHeader.innerText = hariSemasa;
-          container.appendChild(groupHeader);
-        }
-        const uniqueId = item.hari + "|" + item.slot;
-        const label = document.createElement('label');
-        label.className = 'checkbox-item';
-        label.innerHTML = `<input type="checkbox" class="chk-cetak" value="${uniqueId}" checked> <span class="slot-badge">${item.masa || 'Slot'}</span> <span>${item.subjek}</span>`;
-        container.appendChild(label);
-      });
+    function tetapJajaran(arah) {
+      var ids = getChecked('padam');
+      showToast('⏳ Menetapkan jajaran PRA...');
+      google.script.run
+        .withSuccessHandler(function(msg) { showToast(msg); })
+        .withFailureHandler(function(e) { showToast(e.message, true); })
+        .setJajaranTulisanPra(arah, ids);
     }
 
-    function tandaSemuaCetak(flag) {
-      document.querySelectorAll('.chk-cetak').forEach(c => c.checked = flag);
+    function tetapBilSlot() {
+      var bil = document.getElementById('selBilSlot').value;
+      google.script.run
+        .withSuccessHandler(function(msg) { showToast(msg); })
+        .withFailureHandler(function(e) { showToast(e.message, true); })
+        .urusBaris(bil);
     }
 
-    function prosesMuatTurunPDF() {
-      const checkboxes = document.querySelectorAll('.chk-cetak:checked');
-      const selectedIds = Array.from(checkboxes).map(cb => cb.value);
+    // ---- TAB 4: CETAK PDF ----
+    function laksanaCetakPDF() {
+      var ids = getChecked('cetak');
+      if (!ids.length) { showToast('Sila tandakan RPH untuk dicetak ke PDF.', true); return; }
+      var btn = document.getElementById('btnMuatPDF');
+      btn.disabled = true;
+      btn.textContent = '⏳ Menjana PDF A4...';
 
-      if (selectedIds.length === 0) {
-        alert("Sila tandakan sekurang-kurangnya satu slot RPH untuk dicetak.");
-        return;
-      }
-
-      showLoader("Sedang Menjana Fail PDF...", "Menyusun paparan cetakan RPH Prasekolah anda.");
-      setStatus("Sedang menjana fail PDF...");
-      
       google.script.run
         .withSuccessHandler(function(url) {
-          hideLoader();
-          setStatus("✅ PDF berjaya dijana!");
+          btn.disabled = false;
+          btn.textContent = '📄 Muat Turun PDF';
+          showToast('✅ PDF Prasekolah siap! Membuka pautan...');
           window.open(url, '_blank');
         })
-        .withFailureHandler(function(err) {
-          hideLoader();
-          setStatus("❌ Ralat Cetak: " + err.message);
-          alert("Ralat: " + err.message);
+        .withFailureHandler(function(e) {
+          btn.disabled = false;
+          btn.textContent = '📄 Muat Turun PDF';
+          showToast(e.message, true);
         })
-        .janaCetakanPDF(selectedIds);
+        .janaCetakanPDF(ids);
     }
 
-    function muatRPHPadam() {
-      document.getElementById('senaraiRPHPadam').innerHTML = `<div style="text-align: center; padding: 10px; color: #888;">Memuatkan...</div>`;
-      google.script.run
-        .withSuccessHandler(function(data) { paparSenaraiPadam(data.items); })
-        .scanRPH();
+    function bukaPortal(key) {
+      window.open(portalLinks[key] || 'https://bit.ly/siteerphkpm', '_blank');
     }
 
-    function paparSenaraiPadam(items) {
-      const container = document.getElementById('senaraiRPHPadam');
-      container.innerHTML = '';
-      if (!items || items.length === 0) {
-        container.innerHTML = '<div style="color:#888; text-align:center; padding:10px;">Tiada data RPH.</div>';
-        return;
-      }
-
-      let hariSemasa = '';
-      items.forEach(item => {
-        if (item.hari !== hariSemasa) {
-          hariSemasa = item.hari;
-          const groupHeader = document.createElement('div');
-          groupHeader.className = 'day-label';
-          groupHeader.innerText = hariSemasa;
-          container.appendChild(groupHeader);
-        }
-        const uniqueId = item.hari + "|" + item.slot;
-        const label = document.createElement('label');
-        label.className = 'checkbox-item';
-        label.innerHTML = `<input type="checkbox" class="chk-padam" value="${uniqueId}" checked> <span class="slot-badge">${item.masa || 'Slot'}</span> <span>${item.subjek}</span>`;
-        container.appendChild(label);
-      });
-    }
-
-    function tandaSemuaPadam(flag) {
-      document.querySelectorAll('.chk-padam').forEach(c => c.checked = flag);
-    }
-
-    function prosesPadamTerpilih() {
-      const checkboxes = document.querySelectorAll('.chk-padam:checked');
-      const selectedIds = Array.from(checkboxes).map(cb => cb.value);
-      const jenis = document.getElementById('selJenisPadam').value;
-
-      if (selectedIds.length === 0) {
-        alert("Sila tandakan sekurang-kurangnya satu slot untuk dipadam.");
-        return;
-      }
-
-      if (confirm("Adakah anda pasti untuk memadam bahagian RPH yang dipilih?")) {
-        setStatus("Sedang memadam data...");
-        google.script.run
-          .withSuccessHandler(function(res) {
-            setStatus("✅ " + res);
-            alert(res);
-            muatRPH();
-            muatRPHPadam();
-            muatRPHCetak();
-          })
-          .withFailureHandler(function(err) {
-            setStatus("❌ Ralat Padam: " + err.message);
-            alert("Ralat: " + err.message);
-          })
-          .padamRPHTerpilih(selectedIds, jenis);
-      }
-    }
-
-    function prosesAutoRutin() {
-      if (!confirm("Isi rutin harian standard (Perbualan Awal, Rehat & Penutup) pada slot rutin yang kosong?")) return;
-      showLoader("Mengisi Rutin Prasekolah...", "Sila tunggu sebentar.");
-      google.script.run
-        .withSuccessHandler(function(res) {
-          hideLoader();
-          setStatus(res);
-          alert(res);
-          muatRPH();
-        })
-        .withFailureHandler(function(err) {
-          hideLoader();
-          alert("Ralat: " + err.message);
-        })
-        .autoIsiRutinPrasekolah();
-    }
-
-    function jalankanUtiliti(fnName, msg) {
-      showLoader(msg, "Sila tunggu sebentar.");
-      google.script.run
-        .withSuccessHandler(function(res) {
-          hideLoader();
-          if (res) alert(res);
-          muatRPH();
-        })
-        .withFailureHandler(function(err) {
-          hideLoader();
-          alert("Ralat: " + err.message);
-        })[fnName]();
-    }
-
-    function prosesSembunyiKosong() {
-      setStatus("Sedang menyembunyikan slot kosong...");
-      google.script.run
-        .withSuccessHandler(function(res) {
-          setStatus(res || "✅ Slot kosong disembunyikan.");
-          alert(res || "✅ Slot kosong disembunyikan.");
-        })
-        .withFailureHandler(function(err) {
-          setStatus("❌ Ralat: " + err.message);
-          alert("Ralat: " + err.message);
-        })
-        .autoKesanDanHideHarian();
-    }
-
-    function prosesPaparSemua() {
-      setStatus("Sedang memaparkan semua slot...");
-      google.script.run
-        .withSuccessHandler(function(res) {
-          setStatus(res || "✅ Semua slot dipaparkan.");
-          alert(res || "✅ Semua slot dipaparkan.");
-        })
-        .withFailureHandler(function(err) {
-          setStatus("❌ Ralat: " + err.message);
-          alert("Ralat: " + err.message);
-        })
-        .paparSemua7Hari();
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
   </script>
 </body>

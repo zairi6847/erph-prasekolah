@@ -871,7 +871,7 @@
       <i class="fas fa-book-open"></i>
       <span>Penjana AI e-RPH PRA</span>
     </div>
-    <button type="button" id="headerVerBadge" class="ver-pill" style="cursor:pointer;border:0" title="Semak Kemas Kini Versi" onclick="semakVersi(true)">v1.0.9 ↻</button>
+    <button type="button" id="headerVerBadge" class="ver-pill" style="cursor:pointer;border:0" title="Semak Kemas Kini Versi" onclick="semakVersi(true)">v1.0.10 ↻</button>
   </div>
 
   <!-- SUSUNAN TAB: AI | Hantar eRPH | Alatan | Cetak -->
@@ -1223,6 +1223,8 @@
             <span class="slider"></span>
           </label>
         </div>
+        <button type="button" class="btn btn-soft-blue btn-sm" onclick="semakIndukPRA()">Semak Mastercopy PRA</button>
+        <div id="infoIndukPRA" role="status" style="white-space:pre-line;font-size:11px;line-height:1.45;margin:5px 0"></div>
         <button class="btn btn-soft-amber btn-sm" style="margin-top:2px;" onclick="runBaikPulihTapak()">
   <i class="fas fa-screwdriver-wrench"></i> Baik Pulih Tapak RPH
 </button>
@@ -1421,14 +1423,14 @@
       el('bannerVerText').textContent=info.message;
       if(manual)showToast(info.message,info.ok?'success':'warning');
     };
-    const fail=e=>show({localVersion:'1.0.9',ok:false,message:'Semakan versi gagal. '+e.message});
+    const fail=e=>show({localVersion:'1.0.10',ok:false,message:'Semakan versi gagal. '+e.message});
     try{
       const api=google.script.run;
       if(typeof api.versiPRA==='function')api.withSuccessHandler(show).withFailureHandler(fail).versiPRA(!!manual);
       else if(typeof api.semakVersiMaster==='function'){
         api.withSuccessHandler(v=>{
           if(!v||!v.ok)return fail(Error(v&&v.error||'Semakan MASTER PRA gagal.'));
-          show({...v,localVersion:String(v.localVersion||'1.0.9').replace(/^v/i,''),
+          show({...v,localVersion:String(v.localVersion||'1.0.10').replace(/^v/i,''),
             masterVersion:String(v.masterVersion||'').replace(/^v/i,''),
             message:v.hasUpdate?'Versi PRA baharu tersedia.':'Semakan versi PRA selesai.',
             canInstall:typeof api.kemasKiniDariMaster==='function',viaMaster:true});
@@ -2515,10 +2517,15 @@ function runPadamTerpilih() {
     );
   }
 
+  function semakIndukPRA(){
+    const box=document.getElementById('infoIndukPRA');
+    box.textContent='Menyemak struktur Mastercopy PRA...';
+    runCore('semakMastercopyPRA',[],msg=>{box.textContent=msg;},e=>{box.textContent=e.message;});
+  }
   function runBaikPulihTapak() {
   showConfirm(
     "Baik Pulih Tapak RPH?",
-    "Pulihkan dropdown semua tab harian PRA? Format, cantuman sel dan formula turut dibaiki jika Mastercopy PRA telah ditetapkan.",
+    "Pulihkan format, cantuman sel, formula dan dropdown tab harian daripada Mastercopy PRA? Simpan salinan sandaran dahulu.",
     function() {
       showLoader("Membaik pulih formula, merge cell & dropdown...");
       runCore('AutoBaikiSemua8RPH_Menengah_Final', [],

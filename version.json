@@ -1,11 +1,15 @@
 {
-  "version": "1.0.9",
+  "version": "1.0.10",
   "date": "27 Dis 2026",
-  "changelog": "PRA 10 slot, 20 baris setiap slot. Objektif berasingan, imbasan PRA dan akses Google Classroom.",
+  "changelog": "Sambungan Mastercopy PRA, semakan 50 slot, bacaan sel bercantum dan Cloudflare.",
   "product": "eRPH_PRA",
   "updated_at": "2026-12-27",
-  "notes": "PRA 10 slot, 20 baris setiap slot. Objektif berasingan, imbasan PRA dan akses Google Classroom.",
+  "notes": "Sambungan Mastercopy PRA, semakan 50 slot, bacaan sel bercantum dan Cloudflare.",
   "portal_url": "https://bit.ly/siteerphkpm",
   "video1_url": "https://youtu.be/DeYjEHWWnAg",
-  "video2_url": "https://youtu.be/u51ixWLp6Qg"
+  "video2_url": "https://youtu.be/u51ixWLp6Qg",
+  "sha256": {
+    "core_gs.js": "e545b943c8d920bbfd1695e4f4ccd22193a2bd756ba1a8236641a667942c9ab5",
+    "ui_sidebar.html": "2aae2cf5120716189b6a21e96e4e8e6c92ff4f416356a0161f77a95b5cf21c70"
+  }
 }

@@ -1,5 +1,5 @@
 // e-RPH PRA v1.0.10 | GitHub: zairi6847/erph-prasekolah
-const VERSI_PRA='1.0.10';
+const VERSI_PRA='1.0.11';
 const BARIS_IMBAS_PRA=[12,32,52,72,92,112,132,152,172,192];
 function onOpen(){
   SpreadsheetApp.getUi().createMenu('⭐ e-RPH')

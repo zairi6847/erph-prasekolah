@@ -1,7 +1,7 @@
 {
-  "version": "1.0.11",
+    "version": "1.0.12",
   "date": "27 Dis 2026",
-  "changelog": "Sambungan Mastercopy PRA, semakan 50 slot, bacaan sel bercantum dan Cloudflare.",
+  "changelog": "Sistem Auto-Update GitHub.",
   "product": "eRPH_PRA",
   "updated_at": "2026-12-27",
   "notes": "Sambungan Mastercopy PRA, semakan 50 slot, bacaan sel bercantum dan Cloudflare.",

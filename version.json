@@ -1,15 +1,15 @@
 {
-    "version": "1.0.13",
+  "version": "1.0.13",
   "date": "27 Dis 2026",
   "changelog": "Sistem Auto-Update GitHub.",
   "product": "eRPH_PRA",
   "updated_at": "2026-12-27",
-  "notes": "Sambungan Mastercopy PRA, semakan 50 slot, bacaan sel bercantum dan Cloudflare.",
+  "notes": "Sistem Auto-Update GitHub.",
   "portal_url": "https://bit.ly/siteerphkpm",
   "video1_url": "https://youtu.be/DeYjEHWWnAg",
   "video2_url": "https://youtu.be/u51ixWLp6Qg",
   "sha256": {
     "core_gs.js": "3d17cf5e1c6c7159a11bf47ed1ca7563b954bc1c3ce68c672c7d6100b5bd6890",
-    "ui_sidebar.html": "2aae2cf5120716189b6a21e96e4e8e6c92ff4f416356a0161f77a95b5cf21c70"
+    "ui_sidebar.html": "e686e10c27688ca1717de605af1b6b3f8dd46a3e1fa9a44d857f608dc7b2086b"
   }
 }

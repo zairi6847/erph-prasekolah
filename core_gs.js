@@ -1,5 +1,5 @@
-// e-RPH PRA v1.0.9 | GitHub: zairi6847/erph-prasekolah
-const VERSI_PRA='1.0.9';
+// e-RPH PRA v1.0.10 | GitHub: zairi6847/erph-prasekolah
+const VERSI_PRA='1.0.10';
 const BARIS_IMBAS_PRA=[12,32,52,72,92,112,132,152,172,192];
 function onOpen(){
   SpreadsheetApp.getUi().createMenu('⭐ e-RPH')
@@ -33,7 +33,7 @@ function versiPRA(manual){
       if(r.localVersion)result.localVersion=String(r.localVersion).replace(/^v/i,'');
       result.canInstall=typeof kemasKiniDariMaster==='function';
     }else{
-      const sources=['https://zairi6847.github.io/erph-prasekolah/version.json',
+      const sources=['https://erph-prasekolah.g-47392957.workers.dev/version.json','https://zairi6847.github.io/erph-prasekolah/version.json',
         'https://raw.githubusercontent.com/zairi6847/erph-prasekolah/main/version.json'];
       for(const url of sources){
         try{
@@ -62,7 +62,7 @@ function pasangVersiPRA(){
   if(!v.ok||!v.hasUpdate||!v.canInstall)throw Error('Tiada kemas kini PRA yang boleh dipasang.');
   return kemasKiniDariMaster(false);
 }
-// e-RPH PRA | 10 slot, 20 baris setiap slot. Tetapan MASTER_TEMPLATE_ID dan PRA_TS25 di bawah.
+// e-RPH PRA | 10 slot, 20 baris setiap slot. Tetapan sumberIndukPRA_ dan PRA_TS25 di bawah.
 function autoKesanDanHideHarian() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var days = ["AHAD", "ISNIN", "SELASA", "RABU", "KHAMIS", "JUMAAT", "SABTU"]; 
@@ -641,7 +641,7 @@ function aksesPelajarPRA_(){
       return {url:info.getAuthorizationUrl()||'',message:'Benarkan akses bacaan Classroom untuk akaun peserta, kemudian cuba lagi.'};
     return {url:'',message:'Semak akaun yang menyertai kelas. Jika kelas boleh dibuka di Classroom, minta pentadbir domain menyemak akses aplikasi.'};
   }catch(e){
-    return {url:'',message:'Semak oauthScopes dalam appsscript.json v1.0.9 dan benarkan semula akses Classroom.'};
+    return {url:'',message:'Semak oauthScopes dalam appsscript.json v1.0.10 dan benarkan semula akses Classroom.'};
   }
 }
 function getStudentTopicsAndWork(courseId) {
@@ -1227,7 +1227,33 @@ function formatTarikh5Hari(dateObj) {
 }
 
 // Tetapan khusus PRA. TS25 ialah [baris mula, baris akhir] dalam slot pertama.
-var MASTER_TEMPLATE_ID=''; // ID duplikat induk PRA sahaja
+// ID hanya disimpan pada pemuat yang terikat pada Google Sheets.
+function sumberIndukPRA_(){
+  const id=typeof idIndukPRA_==='function'?idIndukPRA_():PropertiesService.getScriptProperties().getProperty('PRA_MASTER_ID');
+  if(!id)throw Error('Pemuat PRA belum dipasang. Semak tetapan PRA_MASTER_ID.');
+  let master;
+  try{master=SpreadsheetApp.openById(id);}
+  catch(e){throw Error('Mastercopy PRA tidak dapat dibuka. Semak akses bacaan akaun Google anda.');}
+  if(!master.getSheetByName('MENU')||!master.getSheetByName('DATA'))throw Error('Tab MENU atau DATA tiada dalam Mastercopy PRA.');
+  const tabs=PRA_DAYS.slice(0,5).map(day=>{
+    const s=master.getSheetByName(day);
+    if(!s||s.getMaxRows()<207||s.getMaxColumns()<134)throw Error('Semak tab '+day+' hingga ED207 dalam Mastercopy PRA.');
+    const merged=new Set(s.getRange('B18:K202').getMergedRanges().map(m=>m.getA1Notation()));
+    for(let i=0;i<10;i++)for(const r of [18,19,20,22]){
+      const n=r+20*i;
+      if(!merged.has('B'+n+':K'+n))throw Error('Susun atur Mastercopy PRA berubah pada '+day+' baris '+n+'.');
+    }
+    return s;
+  });
+  return {master,tabs};
+}
+function semakMastercopyPRA(){
+  const {master,tabs}=sumberIndukPRA_();
+  const induk=master.getId()===SpreadsheetApp.getActiveSpreadsheet().getId();
+  return master.getName()+'\n'+tabs.length+' tab harian × 10 slot PRA disahkan.\n'+
+    (induk?'Ini fail induk. Baik pulih hanya pada salinan guru.':'Sambungan Mastercopy PRA berjaya. Tiada sel diubah.');
+}
+
 var PRA_TS25=[];
 var PRA_DAYS=['AHAD','ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU'];
 function helaianPRA_(){
@@ -1304,9 +1330,9 @@ function generatePromptsSelected(selectedIds, notaCikgu, bilObjektif) {
     var ada=sheet.getRange(BARIS_IMBAS_PRA[slotIdx],2,5,8).getValues().flat().some(v=>String(v).trim());
     if(!ada)return;
     var tema=sheet.getRange(6,8).getValue()||"-";
-    var tajuk=sheet.getRange(start+2,3).getValue()||"-";
-    var sk=sheet.getRange(start+3,3).getValue()||"-";
-    var sp=sheet.getRange(start+5,3).getValue()||"-";
+    var tajuk=sheet.getRange(start+2,3).getValue()||sheet.getRange(start+2,2).getValue()||"-";
+    var sk=sheet.getRange(start+3,3).getValue()||sheet.getRange(start+3,2).getValue()||"-";
+    var sp=sheet.getRange(start+5,3).getValue()||sheet.getRange(start+5,2).getValue()||"-";
     var valSubjek=String(sheet.getRange(start+1,2).getValue()).trim()||sheet.getRange(start+2,2).getValue();
     var namaSubjekUpper = valSubjek ? valSubjek.toString().toUpperCase().trim() : "";
     var teksGabung = tema+" "+tajuk + " " + sk + " " + sp;
@@ -1438,12 +1464,14 @@ function AutoBaikiSemua8RPH_Menengah_Final(){
   const ss=SpreadsheetApp.getActiveSpreadsheet();
   const days=PRA_DAYS.map(day=>ss.getSheetByName(day)).filter(Boolean);
   if(!days.length)throw Error('Tiada tab harian.');
-  const master=MASTER_TEMPLATE_ID?SpreadsheetApp.openById(MASTER_TEMPLATE_ID):null;
+  const {master,tabs}=sumberIndukPRA_();
   if(master && master.getId()===ss.getId())throw Error('Pilih Mastercopy PRA yang berasingan.');
-  const fallback=master && PRA_DAYS.map(d=>master.getSheetByName(d)).find(Boolean);
-  if(master&&!fallback)throw Error('Tiada tab harian Mastercopy PRA.');
+  const shifted=!ss.getSheetByName('AHAD')&&!!ss.getSheetByName('JUMAAT');
   const jobs=days.map(s=>{
-    const exact=master&&master.getSheetByName(s.getName()), ref=exact||fallback;
+    const idx=PRA_DAYS.indexOf(s.getName())-(shifted?1:0);
+    const ref=tabs[idx];
+    if(!ref)throw Error('Tiada tab induk sepadan untuk '+s.getName()+'. Semak pilihan Kumpulan A atau B.');
+    const exact=s.getName()===ref.getName();
     [s,ref].filter(Boolean).forEach(x=>{
       if(x.getMaxRows()<207||x.getMaxColumns()<134)throw Error('Semak saiz tab PRA '+x.getName()+' hingga ED207.');
     });
@@ -1483,11 +1511,12 @@ function AutoBaikiSemua8RPH_Menengah_Final(){
     });
     SpreadsheetApp.flush();
   } finally {active.activate();}
-  return (master?'Format, cantuman, formula dan dropdown dipulihkan':'Dropdown dipulihkan. Mastercopy PRA belum ditetapkan')+' ('+days.length+' hari).';
+  return 'Format, cantuman, formula dan dropdown PRA dipulihkan'+' ('+days.length+' hari).';
 }
 
 function panggilPRA(nama,args){
   const fungsi={
+    semakMastercopyPRA,
     AutoBaikiSemua8RPH_Menengah_Final,
     KANAN,
     KIRI,
@@ -1513,6 +1542,7 @@ function panggilPRA(nama,args){
     kawalanTS25,
     padamRPHKhas,
     paparSemua7Hari,
+    urusBaris,
     rapatkanObjektifPRA,
     senaraiFolderSimpanan,
     simpanPilihanGCUser
